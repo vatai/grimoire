@@ -1,5 +1,9 @@
 {
   "model": "opus",
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
+  },
   "enabledPlugins": {
     "fn-claude-telemetry@fn-agent-telemetry": true
   },
