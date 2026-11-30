@@ -14,6 +14,31 @@ if [ ! -d "${HOME}/Sync" ]; then
 	exit 1
 fi
 
+function link_entries {
+	SRC="$1"
+	TGT="$2"
+	shift 2
+	for ENTRY in "$@"; do
+		mkdir -p "$(dirname "${TGT}/${ENTRY}")" "$(dirname "${SRC}/${ENTRY}")"
+		adopt_or_create "${SRC}/${ENTRY}" "${TGT}/${ENTRY}"
+		rm -rf "${TGT:?}/${ENTRY}"
+		ln -sfn "${SRC}/${ENTRY}" "${TGT}/${ENTRY}"
+	done
+}
+
+function adopt_or_create {
+	SRC_ENTRY="$1"
+	TGT_ENTRY="$2"
+	if [ -e "${SRC_ENTRY}" ] || [ -L "${SRC_ENTRY}" ]; then
+		return
+	fi
+	if [ -e "${TGT_ENTRY}" ] && [ ! -L "${TGT_ENTRY}" ]; then
+		mv "${TGT_ENTRY}" "${SRC_ENTRY}"
+	else
+		mkdir -p "${SRC_ENTRY}"
+	fi
+}
+
 function do_dotfiles {
 	mapfile -t DOT_FILES < \
 		<(
@@ -21,12 +46,7 @@ function do_dotfiles {
 			find .config -mindepth 1 -maxdepth 1
 			echo .ssh/config
 		)
-
-	for FILE in "${DOT_FILES[@]}"; do
-		rm -rf "${HOME:?}/${FILE}"
-		mkdir -p "$(dirname "${HOME}/${FILE}")"
-		ln -sf "$(pwd)/${FILE}" "${HOME}/${FILE}"
-	done
+	link_entries "$(pwd)" "${HOME}" "${DOT_FILES[@]}"
 }
 
 function do_syncfiles {
@@ -42,26 +62,39 @@ function do_syncfiles {
 }
 
 function do_files {
-	CMD="$1"
-	SRCDIR="$2"
-	TGTDIR="$3"
-	find "${SRCDIR}" -type f | while read -r FILE; do
-		DESTDIR="$(dirname "${FILE}" | sed -e "s!^$SRCDIR!$TGTDIR!")"/
-		mkdir -p "$DESTDIR"
-		$CMD "$(pwd)/${FILE}" "$DESTDIR"
-	done
+	SRCDIR="$1"
+	TGTDIR="$2"
+	mapfile -t FILES < <(cd "${SRCDIR}" && find . -type f -printf '%P\n')
+	link_entries "$(pwd)/${SRCDIR}" "${TGTDIR}" "${FILES[@]}"
+}
+
+function do_claude {
+	link_entries "$(pwd)/clankers/home/.claude" "${HOME}/.claude" \
+		CLAUDE.md settings.json skills agents commands hooks output-styles
+}
+
+function do_codex {
+	link_entries "$(pwd)/clankers/home/.codex" "${HOME}/.codex" \
+		AGENTS.md config.toml agents rules
+}
+
+function do_agy {
+	link_entries "$(pwd)/clankers/home/.gemini" "${HOME}/.gemini" \
+		GEMINI.md settings.json antigravity-cli/settings.json \
+		config/skills config/plugins config/global_workflows config/mcp_config.json
+}
+
+function do_opencode_crush {
+	link_entries "$(pwd)/clankers/home/.config" "${HOME}/.config" \
+		opencode/AGENTS.md opencode/skills opencode/opencode.json opencode/opencode.jsonc crush/crushrc
 }
 
 function do_clankers {
 	ln -sfn "$(pwd)/clankers" "${HOME}/.agents"
-	do_files "ln -sf" clankers/home "${HOME}"
-	for TGT in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md; do
-		ln -sf "${HOME}/.agents/AGENTS.md" "${HOME}/${TGT}"
-	done
-	for TGT in .claude/skills .config/opencode/skills; do
-		rm -rf "${HOME:?}/${TGT}"
-		ln -sfn "${HOME}/.agents/skills" "${HOME}/${TGT}"
-	done
+	do_claude
+	do_codex
+	do_agy
+	do_opencode_crush
 }
 
 function check_geoclue_conf {
@@ -98,8 +131,7 @@ function check_packages {
 do_dotfiles
 do_syncfiles
 
-do_files "ln -sf" system/home "${HOME}"
-# do_files "sudo ln -sf" system/etc /etc
+do_files system/home "${HOME}"
 do_clankers
 
 mkdir -p ~/.local/share
