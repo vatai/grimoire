@@ -134,7 +134,7 @@ input type:touchpad {
 }
 
 seat * xcursor_theme Adwaita 24
-seat * hide_cursor when-typing enable
+seat * hide_cursor when-typing disable
 
 ### Key bindings: apps #########################################################
 bindsym $mod+Shift+$termkey exec $term
