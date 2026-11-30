@@ -1,0 +1,40 @@
+model = "gpt-5.5"
+model_reasoning_effort = "medium"
+[projects."/home/vatai/code/tadashi"]
+trust_level = "trusted"
+
+[projects."/home/vatai/code/ML4TADASHI"]
+trust_level = "trusted"
+
+[projects."/home/vatai/code/grimoire"]
+trust_level = "trusted"
+
+[projects."/home/vatai/code/talk-tadashi"]
+trust_level = "trusted"
+
+[projects."/home/vatai/overleaf/paper/acm-tadashi"]
+trust_level = "trusted"
+
+[projects."/tmp/ai"]
+trust_level = "trusted"
+
+[projects."/home/vatai/ai"]
+trust_level = "trusted"
+
+[projects."/home/vatai/clanker"]
+trust_level = "trusted"
+
+[tui.model_availability_nux]
+"gpt-5.5" = 4
+
+[profiles.ollama-launch]
+openai_base_url = "http://127.0.0.1:11434/v1/"
+forced_login_method = "api"
+model_provider = "ollama-launch"
+
+[model_providers.ollama-launch]
+name = "Ollama"
+base_url = "http://127.0.0.1:11434/v1/"
+
+[mcp_servers.tadashi]
+command = "tadashi-mcp-server"

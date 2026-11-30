@@ -52,6 +52,18 @@ function do_files {
 	done
 }
 
+function do_clankers {
+	ln -sfn "$(pwd)/clankers" "${HOME}/.agents"
+	do_files "ln -sf" clankers/home "${HOME}"
+	for TGT in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/GEMINI.md; do
+		ln -sf "${HOME}/.agents/AGENTS.md" "${HOME}/${TGT}"
+	done
+	for TGT in .claude/skills .config/opencode/skills; do
+		rm -rf "${HOME:?}/${TGT}"
+		ln -sfn "${HOME}/.agents/skills" "${HOME}/${TGT}"
+	done
+}
+
 function check_geoclue_conf {
 	GEOCLUE_CONF=/etc/geoclue/geoclue.conf
 	for APP in gammastep darkman; do
@@ -88,6 +100,7 @@ do_syncfiles
 
 do_files "ln -sf" system/home "${HOME}"
 # do_files "sudo ln -sf" system/etc /etc
+do_clankers
 
 mkdir -p ~/.local/share
 ln -fsn ~/.config/darkman/scripts ~/.local/share/darkman

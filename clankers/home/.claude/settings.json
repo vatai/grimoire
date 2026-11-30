@@ -1,0 +1,17 @@
+{
+  "model": "opus",
+  "enabledPlugins": {
+    "fn-claude-telemetry@fn-agent-telemetry": true
+  },
+  "extraKnownMarketplaces": {
+    "fn-agent-telemetry": {
+      "source": {
+        "source": "directory",
+        "path": "/home/vatai/code/fn-agent-telemetry"
+      }
+    }
+  },
+  "advisorModel": "opus",
+  "tui": "fullscreen",
+  "theme": "light-ansi"
+}

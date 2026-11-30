@@ -1,0 +1,11 @@
+
+URL=api.class2.llm.ai.r-ccs.riken.jp
+KEY=$(gpg -q -d ~/.authinfo.gpg | awk -v host="$URL" '$2 == host { for (i = 1; i < NF; i++) if ($i == "password") print $(i+1) }')
+
+provider add rivault --type completions \
+  --base-url "https://$URL/v1" \
+  --api-key "$KEY"
+model add rivault/RiVault/Reasoning-Medium \
+  --name "RiVault Reasoning Medium" \
+  --context-window 1048576 \
+  --default-max-tokens 32000
