@@ -68,33 +68,21 @@ function do_files {
 	link_entries "$(pwd)/${SRCDIR}" "${TGTDIR}" "${FILES[@]}"
 }
 
-function do_claude {
+function do_clankers {
+	ln -sfn "$(pwd)/clankers" "${HOME}/.agents"
+	# do_claude
 	link_entries "$(pwd)/clankers/home/.claude" "${HOME}/.claude" \
 		CLAUDE.md settings.json skills agents commands hooks output-styles
-}
-
-function do_codex {
+	# do_codex
 	link_entries "$(pwd)/clankers/home/.codex" "${HOME}/.codex" \
 		AGENTS.md config.toml agents rules
-}
-
-function do_agy {
+	# do_agy
 	link_entries "$(pwd)/clankers/home/.gemini" "${HOME}/.gemini" \
 		GEMINI.md settings.json antigravity-cli/settings.json \
 		config/skills config/plugins config/global_workflows config/mcp_config.json
-}
-
-function do_opencode_crush {
+	# do_opencode_crush
 	link_entries "$(pwd)/clankers/home/.config" "${HOME}/.config" \
 		opencode/AGENTS.md opencode/skills opencode/opencode.json opencode/opencode.jsonc crush/crushrc
-}
-
-function do_clankers {
-	ln -sfn "$(pwd)/clankers" "${HOME}/.agents"
-	do_claude
-	do_codex
-	do_agy
-	do_opencode_crush
 }
 
 function check_geoclue_conf {
@@ -132,7 +120,7 @@ do_dotfiles
 do_syncfiles
 
 do_files system/home "${HOME}"
-do_clankers
+# do_clankers
 
 mkdir -p ~/.local/share
 ln -fsn ~/.config/darkman/scripts ~/.local/share/darkman
