@@ -10,7 +10,7 @@ review_until_no_pending_edits() {
   flock -n 9 || return 0
   while [ -e "$state_dir/pending" ]; do
     rm -f "$state_dir/pending"
-    agy -p --agent consistency-reviewer "$review_prompt" >"$state_dir/review.tmp" \
+    agy --agent consistency-reviewer -p "$review_prompt" >"$state_dir/review.tmp" \
       && mv "$state_dir/review.tmp" "$state_dir/review.md"
   done
 }
