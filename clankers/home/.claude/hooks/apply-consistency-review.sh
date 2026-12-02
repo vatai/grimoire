@@ -8,7 +8,7 @@ review="$state_dir/review.md"
 [ -d "$state_dir" ] || exit 0
 
 exec 9>"$state_dir/lock"
-flock 9   # wait for a running review to finish
+flock -n 9 || exit 0   # review still running: do not wait, deliver it at a later Stop
 [ -s "$review" ] || exit 0
 
 jq -n --rawfile review_text "$review" \

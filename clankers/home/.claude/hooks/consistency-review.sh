@@ -15,6 +15,6 @@ review_until_no_pending_edits() {
   done
 }
 
-( review_until_no_pending_edits ) 9>"$state_dir/lock" 2>>"$state_dir/log" </dev/null &
+( review_until_no_pending_edits ) 9>"$state_dir/lock" >/dev/null 2>>"$state_dir/log" </dev/null &
 disown
 exit 0
