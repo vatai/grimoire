@@ -78,7 +78,7 @@ function do_clankers {
 	# 	AGENTS.md config.toml agents rules
 	# do_agy
 	link_entries "$(pwd)/clankers/home/.gemini" "${HOME}/.gemini" \
-		GEMINI.md settings.json antigravity-cli/settings.json \
+		AGENTS.md settings.json antigravity-cli/settings.json \
 		config/agents.json config/agents config/plugins config/mcp_config.json # config/global_workflows
 	# # do_opencode_crush
 	# link_entries "$(pwd)/clankers/home/.config" "${HOME}/.config" \
