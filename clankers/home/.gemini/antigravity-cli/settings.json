@@ -1,4 +1,5 @@
 {
+  "enableTerminalSandbox": true,
   "trustedWorkspaces": [
     "/home/vatai/clanker"
   ]
