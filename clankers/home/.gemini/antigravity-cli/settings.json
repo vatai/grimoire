@@ -1,6 +1,5 @@
 {
-  "enableTelemetry": false,
   "trustedWorkspaces": [
-    "/home/vatai/code/clanker-telemetry"
+    "/home/vatai/clanker"
   ]
 }

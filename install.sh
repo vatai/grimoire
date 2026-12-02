@@ -76,10 +76,10 @@ function do_clankers {
 	# # do_codex
 	# link_entries "$(pwd)/clankers/home/.codex" "${HOME}/.codex" \
 	# 	AGENTS.md config.toml agents rules
-	# # do_agy
-	# link_entries "$(pwd)/clankers/home/.gemini" "${HOME}/.gemini" \
-	# 	GEMINI.md settings.json antigravity-cli/settings.json \
-	# 	config/skills config/plugins config/global_workflows config/mcp_config.json
+	# do_agy
+	link_entries "$(pwd)/clankers/home/.gemini" "${HOME}/.gemini" \
+		GEMINI.md settings.json antigravity-cli/settings.json \
+		config/agents.json config/agents config/plugins config/mcp_config.json # config/global_workflows
 	# # do_opencode_crush
 	# link_entries "$(pwd)/clankers/home/.config" "${HOME}/.config" \
 	# 	opencode/AGENTS.md opencode/skills opencode/opencode.json opencode/opencode.jsonc crush/crushrc

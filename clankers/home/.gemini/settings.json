@@ -4,7 +4,7 @@
       "selectedType": "oauth-personal"
     }
   },
-  "ui": {
-    "theme": "Default Light"
+  "general": {
+    "vimMode": true
   }
 }
