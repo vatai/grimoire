@@ -1,20 +1,13 @@
 {
   "model": "fable[1m]",
   "enabledPlugins": {
-    "fn-claude-telemetry@fn-agent-telemetry": true,
-    "agy-consistency-reviewer@agy-consistency-reviewer-plugin": true
+    "fn-claude-telemetry@fn-agent-telemetry": true
   },
   "extraKnownMarketplaces": {
     "fn-agent-telemetry": {
       "source": {
         "source": "directory",
         "path": "/home/vatai/code/fn-agent-telemetry"
-      }
-    },
-    "agy-consistency-reviewer-plugin": {
-      "source": {
-        "source": "directory",
-        "path": "/home/vatai/code/agy-consistency-reviewer-plugin"
       }
     }
   },
