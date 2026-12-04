@@ -339,6 +339,9 @@
   :init
   (vertico-mode))
 
+(use-package embark-consult
+  :hook (embark-collect-mode . consult-preview-at-point-mode))
+
 "Development"
 
 (add-hook 'prog-mode-hook #'flyspell-prog-mode)
