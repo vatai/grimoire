@@ -850,8 +850,8 @@
       (setq in-the-zone-process nil)))
 
   ;; Add the functions to the respective hooks
-  (add-hook 'org-clock-in-hook #'in-the-zone-clock-in)
-  (add-hook 'org-clock-out-hook #'in-the-zone-clock-out)
+  ;; (add-hook 'org-clock-in-hook #'in-the-zone-clock-in)
+  ;; (add-hook 'org-clock-out-hook #'in-the-zone-clock-out)
   ;; END: in the zone
 
   (require 'ox)
