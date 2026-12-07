@@ -16,6 +16,17 @@
       "effortLevel": "medium"
     }
   },
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "ask": [
+      "Edit(~/.claude/settings*.json)",
+      "Edit(~/code/grimoire/clankers/home/.claude/settings*.json)",
+      "Edit(**/.claude/settings*.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true
+  },
   "tui": "fullscreen",
   "theme": "auto"
 }
