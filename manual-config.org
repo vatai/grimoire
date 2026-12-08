@@ -152,6 +152,20 @@ in URL field
     - ~tenant~ seems to be anything. (I got it working initially with =Directory (tenant) ID=)
 ** SMTP
 - msmtp for sendmail...
+* Nvidia shit
+** On sway
+In ~/.config/environment.d
+
+- in sway-nvidia.conf
+#+begin_src bash
+  SWAY_UNSUPPORTED_GPU=true
+#+end_src
+
+-in wlr.conf
+#+begin_src bash
+  WLR_RENDERER=vulkan
+#+end_src
+
 * Kitty Icon
 #+begin_src bash
   #!/bin/sh
