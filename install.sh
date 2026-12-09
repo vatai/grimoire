@@ -9,11 +9,6 @@ if [ ! -d system ]; then
 	exit 1
 fi
 
-if [ ! -d "${HOME}/Sync" ]; then
-	echo "${HOME}/Sync is not mounted"
-	exit 1
-fi
-
 function link_entries {
 	SRC="$1"
 	TGT="$2"
@@ -117,7 +112,10 @@ function check_packages {
 }
 
 do_dotfiles
-do_syncfiles
+if [ -d "${HOME}/Sync" ]; then
+        do_syncfiles
+fi
+
 
 do_files system/home "${HOME}"
 do_clankers
