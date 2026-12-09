@@ -120,6 +120,10 @@ fi
 do_files system/home "${HOME}"
 do_clankers
 
+if [ $(basename $(realpath system)) != arch ]; then
+  exit 0
+fi
+
 mkdir -p ~/.local/share
 ln -fsn ~/.config/darkman/scripts ~/.local/share/darkman
 
