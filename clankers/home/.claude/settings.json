@@ -1,4 +1,12 @@
 {
+  "permissions": {
+    "ask": [
+      "Edit(~/.claude/settings*.json)",
+      "Edit(~/code/grimoire/clankers/home/.claude/settings*.json)",
+      "Edit(**/.claude/settings*.json)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
+  },
   "model": "fable[1m]",
   "enabledPlugins": {
     "fn-claude-telemetry@fn-agent-telemetry": true
@@ -11,22 +19,16 @@
       }
     }
   },
+  "sandbox": {
+    "enabled": true
+  },
   "modelSettings": {
     "claude-fable-5-1": {
       "effortLevel": "medium"
     }
   },
-  "permissions": {
-    "blockReadsOutsideWorkingDirectories": true,
-    "ask": [
-      "Edit(~/.claude/settings*.json)",
-      "Edit(~/code/grimoire/clankers/home/.claude/settings*.json)",
-      "Edit(**/.claude/settings*.json)"
-    ]
-  },
-  "sandbox": {
-    "enabled": true
-  },
   "tui": "fullscreen",
-  "theme": "auto"
+  "theme": "auto",
+  "agentPushNotifEnabled": false,
+  "inputNeededNotifEnabled": true
 }
