@@ -661,14 +661,14 @@
 ;;           (message (format "%s %s" var org-buffer-p))))))
 
 (defun my/org-capture-travel-fiscal-year ()
-  "Return a marker for the current Japanese fiscal year in travel.org."
+  "Return a marker for the current Japanese fiscal year in trips.org."
   (let* ((now (decode-time))
          (month (nth 4 now))
          (year (nth 5 now))
          (fiscal-year (if (< month 4) (1- year) year))
          (heading (format "FY%d" fiscal-year)))
     ;; A function capture target must leave its destination buffer current.
-    (find-file (expand-file-name "~/org/travel.org"))
+    (find-file (expand-file-name "~/org/trips.org"))
     (widen)
     (goto-char (point-min))
     (let ((fiscal-year-marker
@@ -725,13 +725,18 @@
       "* %? [[%:link][%:description]] \nCaptured On: %U")
      ("v" "Travel" entry
       (function my/org-capture-travel-fiscal-year)
-      "** %^{Event}\n*** Registration\n- website: %?\n- dates: %^{From}t--%^{To}t\n*** Travel\n**** airfare\n:PROPERTIES:\n:price:      0.0\n:END:\n**** hotel\n:PROPERTIES:\n:price:      0.0\n:END:\n**** daily\n:PROPERTIES:\n:price:      0.0\n:END:\n")
+      "** %^{Event}\n:PROPERTIES:\n:id:      %\\1\n:END:\n*** Registration\n:PROPERTIES:\n:price:      0.0\n:END:\n- website: %?\n- dates: %^{From}t--%^{To}t\n*** Travel\n**** airfare\n:PROPERTIES:\n:price:      0.0\n:END:\n**** hotel\n:PROPERTIES:\n:price:      0.0\n:END:\n**** daily\n:PROPERTIES:\n:price:      0.0\n:END:\n"
+      :immediate-finish t
+      :jump-to-captured t)
      ("r" "Remember" entry
       (file+headline "~/org/capture.org" "Remember")
       "* %T: %?\n")
      ("t" "Todo" entry
       (file+headline "~/org/capture.org" "Tasks")
-      "* TODO %?\nSCHEDULED: %t\n")
+      "* TODO %?\nSCHEDULED: %t\n"
+      :prepend t
+      :immediate-finish t
+      :jump-to-captured t)
      ("m" "Meeting/appointment" entry
       (file "~/org/meetings.org")
       "* TODO %?\n  SCHEDULED: %T\n"))))
