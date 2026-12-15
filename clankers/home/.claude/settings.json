@@ -4,8 +4,7 @@
       "Edit(~/.claude/settings*.json)",
       "Edit(~/code/grimoire/clankers/home/.claude/settings*.json)",
       "Edit(**/.claude/settings*.json)"
-    ],
-    "blockReadsOutsideWorkingDirectories": true
+    ]
   },
   "model": "fable[1m]",
   "enabledPlugins": {
