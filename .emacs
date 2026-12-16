@@ -1404,10 +1404,10 @@
      (:maildir "/inbox"     :key  ?i)
      ))
   (mu4e-get-mail-command "mbsync Riken")
-  (mu4e-sent-folder "/Sent Items")
-  (mu4e-drafts-folder "/Drafts")
-  (mu4e-refile-folder "/Archive")
-  (mu4e-trash-folder  "/Deleted Items")
+  (mu4e-sent-folder "/[Gmail]/Sent Mail")
+  (mu4e-drafts-folder "/[Gmail]/Drafts")
+  ;; (mu4e-refile-folder "/[Gmail]/All mail")
+  (mu4e-trash-folder  "/[Gmail]/Trash")
   (mu4e-search-threads nil)
   (mu4e-compose-signature
    (concat

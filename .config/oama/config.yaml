@@ -26,8 +26,8 @@ encryption:
 ##
 services:
   google:
-    client_id: application-CLIENT-ID
-    client_secret: application-CLIENT-SECRET
+    client_id_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine imap.gmail.com login emil.vatai@riken.jp:client_id/ {print $NF}'
+    client_secret_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine imap.gmail.com login emil.vatai@riken.jp:client_secret/ {print $NF}'
   ## Alternatively get them from a password manager using a shell command.
   ## If both variants are present then the _cmd versions get the priority.
   ## For example:
@@ -37,19 +37,19 @@ services:
   #   pass email/my-app | head -2 | tail -1
   #  auth_scope: https://mail.google.com/
 
-  microsoft:
-     client_id_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine login.microsoftonline.com login client_id/ {print $NF}'
-  ## client_secret is not needed for device code flow
-  #  auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/devicecode
-  ##
-  ## client_secret might be needed for other authorization flows
-     client_secret_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine login.microsoftonline.com login client_secret/ {print $NF}'
-     auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
-     auth_scope: https://outlook.office.com/IMAP.AccessAsUser.All
-        https://outlook.office.com/SMTP.Send
-        offline_access
-     # tenant: common
-     tenant: fce8b959-27d5-4b4e-a4e9-1014a2f95c90
+  # microsoft:
+  #    client_id_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine login.microsoftonline.com login client_id/ {print $NF}'
+  # ## client_secret is not needed for device code flow
+  # #  auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/devicecode
+  # ##
+  # ## client_secret might be needed for other authorization flows
+  #    client_secret_cmd: gpg2 -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk '/machine login.microsoftonline.com login client_secret/ {print $NF}'
+  #    auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+  #    auth_scope: https://outlook.office.com/IMAP.AccessAsUser.All
+  #       https://outlook.office.com/SMTP.Send
+  #       offline_access
+  #    # tenant: common
+  #    tenant: fce8b959-27d5-4b4e-a4e9-1014a2f95c90
 
   ## User configured providers
   ## Required fields: client_id, client_secret, auth_endpoint, auth_scope, token_endpoint

@@ -1,7 +1,8 @@
 # Sync New ReNew Flags
 
 IMAPAccount Riken
-Host outlook.office365.com
+Host imap.gmail.com
+Port 993
 User emil.vatai@riken.jp
 # Use SSL
 TLSType IMAPS
@@ -14,7 +15,7 @@ Account Riken
 
 MaildirStore Riken-local
 # The trailing "/" is important
-SubFolders Legacy
+SubFolders Verbatim
 Path ~/.mail/Riken/
 Inbox ~/.mail/Riken/Inbox
 
@@ -25,10 +26,13 @@ Near :Riken-local:
 # Patterns INBOX INBOX/* Draft Sent SPAM Trash
 # Patterns INBOX INBOX/* Archive Drafts Archive "Sent Items" "Deleted Items"
 # Or include everything
-Patterns *
-# Automatically create missing mailboxes, both locally and on the server
-Create Both
+Patterns * ![Gmail]* "[Gmail]/Sent Mail" "[Gmail]/Drafts" "[Gmail]/Trash"
 # Save the synchronization state files in the relevant directory
 SyncState *
-Expunge Both
+# Automatically create missing mailboxes, both locally and on the server
+Create Near
+Expunge Near
+# for "full pull"
+Remove Near
+Sync Pull
 
