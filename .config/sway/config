@@ -88,8 +88,7 @@ bindsym $mod+Shift+o opacity set 0.92
 ### Output #####################################################################
 output * bg $wallpaper fill
 output eDP-1 scale 1.5 adaptive_sync on
-output DP-1 pos 0 0
-output eDP-1 pos 3440 0
+include $(f=~/.config/sway/hosts/$(hostname); [ -e $f ] || f=~/.config/sway/hosts/default; echo $f)
 
 # Workspaces 1-9 on the external monitor, 10 on the laptop panel;
 # with DP-1 unplugged everything falls back to eDP-1
