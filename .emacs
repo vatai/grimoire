@@ -780,6 +780,7 @@
   (org-agenda-archives-mode nil)
   (org-agenda-skip-comment-trees nil)
   (org-agenda-skip-function nil)
+  (org-agenda-start-with-log-mode t)
   (org-agenda-span 'day)
   (org-catch-invisible-edits 'show-and-error)
   (org-enforce-todo-dependencies t)
