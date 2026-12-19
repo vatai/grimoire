@@ -297,6 +297,7 @@ exec swaync
 exec swayosd-server
 exec nm-applet --indicator
 exec blueman-applet
+exec udiskie --automount --notify --tray
 exec /usr/lib/geoclue-2.0/demos/agent
 exec gammastep -l geoclue2 -t 6500:3500
 # darkman: pacman -S darkman; add [darkman] allowed=true system=false users= to /etc/geoclue/geoclue.conf;
