@@ -1005,7 +1005,7 @@
 (use-package pdf-tools :ensure t
   ;; :custom
   ;; (pdf-annot-activate-created-annotations t)
-  :config
+  :init
   (pdf-loader-install)
   ;; ;; Disable swiper
   ;; (define-key pdf-view-mode-map (kbd "C-s") 'isearch-forward)
