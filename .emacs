@@ -1003,11 +1003,13 @@
 (use-package nov :ensure t)
 
 (use-package pdf-tools :ensure t
-  ;; :custom
-  ;; (pdf-annot-activate-created-annotations t)
   :init
   (pdf-loader-install)
-  ;; ;; Disable swiper
+  :config
+  (pdf-view-roll-minor-mode)
+  ;; :custom
+  ;; (pdf-annot-activate-created-annotations t)
+  ;; Disable swiper
   ;; (define-key pdf-view-mode-map (kbd "C-s") 'isearch-forward)
   :hook (pdf-view-mode . pdf-view-auto-slice-minor-mode)
   )
@@ -1753,8 +1755,11 @@ You are a large language model and a conversation partner. Respond concisely.
     :models '(
               "RiVault/Agentic-Medium"
               "RiVault/Agentic-Small"
+              "RiVault/Classifier"
+              "RiVault/Embedding-Medium"
               "RiVault/Embedding-Small"
               "RiVault/Embedding-Tiny"
+              "RiVault/ImageGenator"
               "RiVault/Instruction-Medium"
               "RiVault/Instruction-Small"
               "RiVault/Instruction-Tiny"
@@ -1765,37 +1770,49 @@ You are a large language model and a conversation partner. Respond concisely.
               "RiVault/Reasoning-Small"
               "RiVault/Reasoning-Tiny"
               "RiVault/STT-Small"
+              "RiVault/TTS-Small"
               "moonshotai/Kimi-K3"
+              "moonshotai/Kimi-K3.1-Pro"
               "zai-org/GLM-5.2"
-              "microsoft/Phi-4-mini-reasoning"
+              "ibm-granite/granite-4.2-3b"
               "Qwen/Qwen3.8-27B"
-              "deepseek-ai/DeepSeek-V4-Flash"
-              "zai-org/GLM-4.7"
-              "meta-llama/Llama-3.1-8B-Instruct"
-              "ByteDance-Seed/Seed-OSS-36B-Instruct"
-              "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+              "Qwen/Qwen3.8-27B-uncensored"
+              "deepseek-ai/DeepSeek-V4.1-Flash"
+              "deepseek-ai/DeepSeek-V4.1-Flash-reasoning"
+              "meta-llama/Llama-3.2-3B-Instruct"
+              "google/gemma-4-26B-A4B-it"
+              "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-it"
               "Qwen/Qwen3.6-35B-A3B"
               "lightonai/mLateOn"
+              "bflhc/MoD-Embedding"
               "nvidia/Nemotron-3-Embed-8B"
-              "lightonai/LightOnOCR-2-1B"
+              "lightonai/LightOnOCR-3-1B"
               "zai-org/GLM-OCR"
+              "Qwen/Qwen3-TTS-12Hz-1.7B"
               "openai/whisper-large-v3"
               "google/translategemma-27b-it"
-              "moonshotai/Kimi-K2-Thinking"
-              "LLM360/K2-Think"
-              "zai-org/GLM-4.7-Flash"
+              "google/diffusiongemma-26B-A4B-it"
+              "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B"
+              "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B"
+              "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+              "llm-jp/llm-jp-4.1-32b-a3b-thinking"
+              "tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1"
+              "black-forest-labs/FLUX.2-dev"
+              "black-forest-labs/FLUX.2-klein-9B"
               ))
-  (gptel-make-openai-oauth "OpenAI")
-  (gptel-make-openai "OpenAI-api" :stream t :key gptel-api-key)
-  (gptel-make-gemini "Gemini" :stream t :key gptel-api-key)
-  (gptel-make-anthropic "Claude" :stream t :key gptel-api-key)
-  (gptel-make-bedrock "Bedrock" :stream t :region "us-east-2" :model-region 'us)
+
+  ;; (gptel-make-openai-oauth "OpenAI")
+  ;; (gptel-make-openai "OpenAI-api" :stream t :key gptel-api-key)
+  ;; (gptel-make-gemini "Gemini" :stream t :key gptel-api-key)
+  ;; (gptel-make-anthropic "Claude" :stream t :key gptel-api-key)
+  ;; (gptel-make-bedrock "Bedrock" :stream t :region "us-east-2" :model-region 'us)
+
   ;; Set defaults
   (let
       ((default-backend
-        (alist-get "OpenAI" gptel--known-backends nil nil #'equal)))
+        (alist-get "RiVault" gptel--known-backends nil nil #'equal)))
     (setq
-     gptel-model (car (last (gptel-openai-oauth-models default-backend)))
+     gptel-model "RiVault/Reasoning-Medium"
      gptel-backend default-backend)
     )
 
