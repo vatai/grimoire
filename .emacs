@@ -680,6 +680,16 @@
         (insert "* " heading "\n")
         (forward-line -1)))))
 
+(defvar my/blog-post-name nil)
+
+(defun my/blog-post-path ()
+  (let* ((date (format-time-string "%Y-%m-%d"))
+         (query (format "FILENAME? (%s-FILENAME.md) " date)))
+    (setq my/blog-post-name (read-string query))
+    (expand-file-name
+     (format "%s-%s.md" date my/blog-post-name)
+     "~/code/vatai.github.io/_drafts/")))
+
 (use-package org
   :hook ((after-init . org-agenda-list)
          (org-mode . turn-on-org-cdlatex)
@@ -736,6 +746,10 @@
       "* TODO %?\nSCHEDULED: %t\n"
       :prepend t
       :immediate-finish t
+      :jump-to-captured t)
+     ("b" "Blog post" plain
+      (file my/blog-post-path)
+      "---\nlayout: post\ntitle: \"%(identity my/blog-post-name)\"\ndate: %<%Y-%m-%d %H:%M:%S %z>\ncategories: %^{Categories}\nusemathjax: true\n---\n\n%?"
       :jump-to-captured t)
      ("m" "Meeting/appointment" entry
       (file "~/org/meetings.org")
