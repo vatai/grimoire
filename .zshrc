@@ -61,6 +61,7 @@ alias en="emacsclient -nw"
 alias yuy="PKGEXT=.pkg.tar MAKEFLAGS=-j$(nproc) yay -Syu --noconfirm; yay -Sc --noconfirm"
 alias rup="sudo ipsec up vpn-ict-conn"
 alias rdn="sudo ipsec down vpn-ict-conn"
+alias rr="pass otp riken.jp/200562 -c"
 alias tz_set_jp="sudo timedatectl set-timezone Asia/Tokyo"
 if [[ $TERM == xterm-kitty ]]; then alias ssk="kitten ssh"; fi
 
