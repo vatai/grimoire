@@ -354,6 +354,8 @@
 
 (use-package realgud)
 
+(use-package dape)
+
 (use-package display-line-numbers
   :custom
   (display-line-numbers-type 'visual)
